@@ -49,7 +49,7 @@ body {
 
 /* --- Home --- */
 
-/* The logo, with the Tuner button tucked in the top corner. */
+/* The logo at the top of home. */
 .home-top {
   width: 100%;
   position: relative;
@@ -63,7 +63,7 @@ body {
   font-size: 4.5rem;
   line-height: 1;
   color: var(--red);
-  margin: 40px 0 0;
+  margin: 12px 0 0;
 }
 
 /* Blackletter is hard to read in ALL CAPS, so titles keep normal capitals. */
@@ -107,6 +107,110 @@ body {
   height: 18px;
   border-radius: 50%;
   background: var(--text);
+}
+
+/* Home is wider than the other screens, so the two main cards can sit side by side. */
+#screen-home {
+  max-width: 760px;
+}
+
+/* The two main cards: Make a tab and Find a song. Side by side, or stacked on phones. */
+.home-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 22px 16px;
+  background: var(--panel);
+  border: 2px solid var(--red-dark);
+  clip-path: var(--cut);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+
+.card-title {
+  font-family: var(--title-font);
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin: 0;
+}
+
+.card-note {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Find a song is one big button: the whole card opens Songs. */
+.song-card {
+  cursor: pointer;
+}
+
+.song-card:hover,
+.song-card:focus-visible {
+  border-color: var(--red);
+}
+
+.song-card:active {
+  background: var(--red-dark);
+}
+
+.card-go {
+  font-family: var(--label-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red-text);
+}
+
+/* Learn and Tuner: smaller tiles under the cards, each with a line saying what's inside. */
+.home-tiles {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.home-tile,
+.learn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 12px;
+  font-size: 1rem;
+}
+
+.tile-note {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* The Learn screen: one button per Learn screen, in a column. (.learn-list is taken: Theory uses it for bullet lists.) */
+.learn-menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Upload a recording, under New Riff. */
@@ -417,18 +521,6 @@ body {
 
 .secondary-btn:active {
   background: var(--red-dark);
-}
-
-.tuner-btn {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-.new-tab-btn {
-  position: absolute;
-  top: 0;
-  left: 0;
 }
 
 .small-btn {
@@ -1768,7 +1860,6 @@ body {
 }
 
 /* --- Learn, part 2: progress, lesson buttons, quiz, shapes, riff theory --- */
-.learn-progress { margin: -6px 0 0; font-size: 0.85rem; text-align: center; }
 
 .lesson-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 .lesson-got { padding: 10px 20px; font-size: 1rem; }
