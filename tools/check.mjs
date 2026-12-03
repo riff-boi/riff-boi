@@ -388,7 +388,7 @@ check('rhythm: two notes very close together never land on the same spot',
 
 // --- Songs library ---
 check('songs: note names read right', [pitchOf('C4'), pitchOf('A4'), pitchOf('F#5'), pitchOf('Bb4'), pitchOf('E2'), pitchOf('H2')].join(' ') === '60 69 78 70 40 ', [pitchOf('C4'), pitchOf('A4'), pitchOf('F#5'), pitchOf('Bb4'), pitchOf('E2'), pitchOf('H2')].join(' '));
-for (const song of SONGS) {
+for (const song of SONGS.filter((s) => !s.link)) { // songs with their own tab page (link) have no notes here
   const barSeconds = (meterOf(song.meter).barBeats * 60) / song.bpm;
   const lengths = song.parts.map((part) => partNotes(part, song.bpm).endTime / barSeconds);
   check(`songs: ${song.title}: every part is whole bars, all the same length`,

@@ -1615,7 +1615,7 @@ function showSongs() {
     from.className = 'riff-date';
     from.textContent = `${song.from} · ${song.composer}`;
     card.append(top, from);
-    card.addEventListener('click', () => openSong(song));
+    card.addEventListener('click', () => (song.link ? location.assign(song.link) : openSong(song)));
     const item = document.createElement('li');
     item.append(card);
     return item;
