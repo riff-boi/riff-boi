@@ -12,6 +12,15 @@ import { midiToName } from './notes.js';
 
 export const SONGS = [
   {
+    // A full song with its own tab page (chords, rests and ties, which the Songs screen can't show yet).
+    id: 'all-the-small-things',
+    title: 'All the Small Things',
+    from: 'Enema of the State',
+    composer: 'blink-182',
+    link: '/tabs/all-the-small-things/',
+    parts: [{ name: 'Rhythm' }, { name: 'Lead' }],
+  },
+  {
     id: 'great-fairy-fountain',
     title: 'Great Fairy Fountain',
     from: 'The Legend of Zelda: Ocarina of Time',
