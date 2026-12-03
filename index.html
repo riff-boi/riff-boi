@@ -22,25 +22,30 @@
   <section id="screen-home" class="screen">
     <header class="home-top">
       <h1 class="logo">Riff Boi</h1>
-      <button id="new-tab-btn" class="secondary-btn new-tab-btn">Write a tab</button>
-      <button id="tuner-btn" class="secondary-btn tuner-btn">Tuner</button>
     </header>
-    <button id="new-riff-btn" class="record-btn" title="New Riff (Space)"><span class="record-dot" aria-hidden="true"></span>New Riff</button>
-    <!-- Or get the tab of a recording (a sound file) -->
-    <div class="file-row">
-      <button id="upload-btn" class="secondary-btn">Upload audio or sheet music</button>
-      <button id="songs-btn" class="secondary-btn">Songs</button>
-      <input id="upload-input" type="file" accept="audio/*,.musicxml,.xml,.mxl" hidden>
+    <!-- The two main things: make a tab from your playing, or open a song that's ready to play -->
+    <div class="home-cards">
+      <div class="home-card">
+        <h2 class="card-title">Make a tab</h2>
+        <button id="new-riff-btn" class="record-btn" title="New Riff (Space)"><span class="record-dot" aria-hidden="true"></span>New Riff</button>
+        <p class="muted card-note">Play and the tab shows up.</p>
+        <div class="file-row">
+          <button id="upload-btn" class="secondary-btn">Upload</button>
+          <button id="new-tab-btn" class="secondary-btn">Write a tab</button>
+          <input id="upload-input" type="file" accept="audio/*,.musicxml,.xml,.mxl" hidden>
+        </div>
+      </div>
+      <button id="songs-btn" class="home-card song-card">
+        <span class="card-title">Find a song</span>
+        <span id="songs-count" class="muted card-note"></span>
+        <span class="card-go">Open Songs →</span>
+      </button>
     </div>
-    <!-- Learn: three screens with music theory (Chords, Theory, Lessons) -->
-    <nav class="learn-row" aria-label="Learn">
-      <button id="chords-btn" class="secondary-btn">Chords</button>
-      <button id="theory-btn" class="secondary-btn">Theory</button>
-      <button id="lessons-btn" class="secondary-btn">Lessons</button>
-      <button id="quiz-btn" class="secondary-btn">Quiz</button>
-      <button id="shapes-btn" class="secondary-btn">Shapes</button>
+    <!-- Everything else, one tap away -->
+    <nav class="home-tiles" aria-label="More">
+      <button id="learn-btn" class="secondary-btn home-tile">Learn<span id="learn-progress" class="tile-note"></span></button>
+      <button id="tuner-btn" class="secondary-btn home-tile">Tuner<span class="tile-note">Get in tune</span></button>
     </nav>
-    <p id="learn-progress" class="muted learn-progress"></p>
     <!-- Settings for the tab: the tempo you play at (for note values), or Auto (Riff Boi works it
          out from your notes when you tap Stop), the time signature, and rhythm on/off -->
     <!-- Tucked away in a drawer: the line next to Settings says what's set (see showSettingsSummary) -->
@@ -148,7 +153,7 @@
 
   <!-- Riff View: one saved riff -->
   <section id="screen-riff" class="screen" hidden>
-    <button id="back-btn" class="back-btn">← Latest Riffs</button>
+    <button id="back-btn" class="back-btn">← Home</button>
     <h2 id="riff-title" class="screen-title"></h2>
     <div id="riff-tab" class="tab"></div>
     <!-- Tap a note in the tab to move it to another string (the string is Riff Boi's best guess) -->
@@ -206,7 +211,7 @@
 
   <!-- Songs: a library of ready-made pieces, each with its parts (like the tracks on a tab site) -->
   <section id="screen-songs" class="screen" hidden>
-    <button id="songs-back-btn" class="back-btn">← Latest Riffs</button>
+    <button id="songs-back-btn" class="back-btn">← Home</button>
     <h2 class="screen-title">Songs</h2>
     <ul id="song-list" class="riff-list"></ul>
   </section>
@@ -234,7 +239,7 @@
 
   <!-- Write a tab: write a tab by hand, one note at a time, at the tempo and time signature set on the home screen -->
   <section id="screen-editor" class="screen" hidden>
-    <button id="editor-back-btn" class="back-btn">← Latest Riffs</button>
+    <button id="editor-back-btn" class="back-btn">← Home</button>
     <h2 class="screen-title">Write a tab</h2>
     <div id="editor-tab" class="tab"></div>
     <div class="editor-controls">
@@ -273,9 +278,23 @@
     </div>
   </section>
 
+  <!-- Learn: the five Learn screens in one place -->
+  <section id="screen-learn" class="screen" hidden>
+    <button class="back-btn" data-back>← Home</button>
+    <h2 class="screen-title">Learn</h2>
+    <p id="learn-hub-progress" class="muted"></p>
+    <div class="learn-menu">
+      <button id="lessons-btn" class="secondary-btn learn-item">Lessons<span class="tile-note">Short steps, start here</span></button>
+      <button id="chords-btn" class="secondary-btn learn-item">Chords<span class="tile-note">Your song's chords and the notes that fit</span></button>
+      <button id="shapes-btn" class="secondary-btn learn-item">Shapes<span class="tile-note">Scale shapes on the neck</span></button>
+      <button id="theory-btn" class="secondary-btn learn-item">Theory<span class="tile-note">How keys and chords work</span></button>
+      <button id="quiz-btn" class="secondary-btn learn-item">Quiz<span class="tile-note">Test yourself</span></button>
+    </div>
+  </section>
+
   <!-- Chords: type your chords, see scales and the notes on the guitar (js/chords.js fills this in) -->
   <section id="screen-chords" class="screen learn-screen" hidden>
-    <button class="back-btn" data-back>← Latest Riffs</button>
+    <button class="back-btn" data-learn-back>← Learn</button>
     <h2 class="screen-title">Chords</h2>
     <h3 class="step-title"><span class="step-num">1</span>Type your chords</h3>
     <input id="chord-input" class="text-input chord-input" type="text" value="Am F C G" aria-label="Your chords" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -318,7 +337,7 @@
 
   <!-- Theory: short topics (js/theory.js fills this in) -->
   <section id="screen-theory" class="screen learn-screen" hidden>
-    <button class="back-btn" data-back>← Latest Riffs</button>
+    <button class="back-btn" data-learn-back>← Learn</button>
     <h2 class="screen-title">Theory</h2>
     <div id="theory-jump" class="chip-row"></div>
     <div id="theory-body" class="theory-body"></div>
@@ -326,7 +345,7 @@
 
   <!-- Lessons: one idea per card, scroll for the next (js/lessons.js fills this in) -->
   <section id="screen-lessons" class="screen learn-screen" hidden>
-    <button class="back-btn" data-back>← Latest Riffs</button>
+    <button class="back-btn" data-learn-back>← Learn</button>
     <h2 class="screen-title">Lessons</h2>
     <p class="muted">One idea per card. Scroll down, or tap Next. <span id="lesson-done"></span></p>
     <div class="lesson-bar">
@@ -338,7 +357,7 @@
 
   <!-- Quiz: 10 questions (js/quiz.js) -->
   <section id="screen-quiz" class="screen learn-screen" hidden>
-    <button class="back-btn" data-back>← Latest Riffs</button>
+    <button class="back-btn" data-learn-back>← Learn</button>
     <h2 class="screen-title">Quiz</h2>
     <div class="learn-panel quiz">
       <p id="quiz-count" class="panel-label"></p>
@@ -352,7 +371,7 @@
 
   <!-- Shapes: one position of a scale at a time (js/shapes.js) -->
   <section id="screen-shapes" class="screen learn-screen" hidden>
-    <button class="back-btn" data-back>← Latest Riffs</button>
+    <button class="back-btn" data-learn-back>← Learn</button>
     <h2 class="screen-title">Shapes</h2>
     <div class="learn-controls">
       <label class="control"><span class="setting-label">Key</span><select id="shape-key" class="input-select"></select></label>

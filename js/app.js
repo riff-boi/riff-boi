@@ -28,6 +28,7 @@ import { progressLine } from './progress.js';
 
 const screens = {
   home: document.getElementById('screen-home'),
+  learn: document.getElementById('screen-learn'),
   recording: document.getElementById('screen-recording'),
   saving: document.getElementById('screen-saving'),
   tuner: document.getElementById('screen-tuner'),
@@ -332,6 +333,7 @@ $('delete-all-btn').addEventListener('click', () => {
 function showHome() {
   stopSound();
   $('learn-progress').textContent = progressLine(LESSON_COUNT);
+  $('songs-count').textContent = `${SONGS.length} song${SONGS.length === 1 ? '' : 's'} with tabs`;
   // Leaving a shared riff: take it out of the address, so a reload doesn't open it again.
   if (location.hash.startsWith('#riff=')) history.replaceState(null, '', location.pathname + location.search);
   const riffs = loadRiffs();
@@ -1575,7 +1577,13 @@ $('theory-btn').addEventListener('click', () => showScreen('theory'));
 $('lessons-btn').addEventListener('click', () => showScreen('lessons'));
 $('quiz-btn').addEventListener('click', () => { startQuiz(); showScreen('quiz'); });
 $('shapes-btn').addEventListener('click', () => showScreen('shapes'));
-// Every Learn screen has a "← Latest Riffs" button.
+// The Learn tile on home opens a screen with all five; each of them goes back to it.
+function showLearn() {
+  $('learn-hub-progress').textContent = progressLine(LESSON_COUNT);
+  showScreen('learn');
+}
+$('learn-btn').addEventListener('click', showLearn);
+for (const button of document.querySelectorAll('[data-learn-back]')) button.addEventListener('click', showLearn);
 for (const button of document.querySelectorAll('[data-back]')) button.addEventListener('click', showHome);
 
 openSharedRiff(); // a shared riff's link, or home
