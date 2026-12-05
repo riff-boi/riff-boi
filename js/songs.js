@@ -21,6 +21,15 @@ export const SONGS = [
     parts: [{ name: 'Rhythm' }, { name: 'Lead' }],
   },
   {
+    // Full song with its own tab page (bends, slides, hammer-ons and vibrato are drawn there).
+    id: 'buddy-holly',
+    title: 'Buddy Holly',
+    from: 'Weezer (Blue Album)',
+    composer: 'Weezer',
+    link: '/tabs/buddy-holly/',
+    parts: [{ name: 'Rhythm' }, { name: 'Lead' }],
+  },
+  {
     id: 'great-fairy-fountain',
     title: 'Great Fairy Fountain',
     from: 'The Legend of Zelda: Ocarina of Time',
