@@ -30,6 +30,15 @@ export const SONGS = [
     parts: [{ name: 'Rhythm' }, { name: 'Lead' }],
   },
   {
+    // Intro only, with its own tab page (harmonics, slides and hammer-ons are drawn there).
+    id: 'playing-god',
+    title: 'Playing God (Intro)',
+    from: 'Remember That You Will Die',
+    composer: 'Polyphia',
+    link: '/tabs/playing-god/',
+    parts: [{ name: 'Guitar' }],
+  },
+  {
     id: 'great-fairy-fountain',
     title: 'Great Fairy Fountain',
     from: 'The Legend of Zelda: Ocarina of Time',
